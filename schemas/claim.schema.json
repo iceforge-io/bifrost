@@ -1,0 +1,38 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "protocol_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Protocol Version",
+      "type": "string"
+    },
+    "request_id": {
+      "pattern": "REQ-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\\Z",
+      "title": "Request Id",
+      "type": "string"
+    },
+    "request_commit_sha": {
+      "pattern": "(?:[0-9a-f]{40}|[0-9a-f]{64})\\Z",
+      "title": "Request Commit Sha",
+      "type": "string"
+    },
+    "gateway_id": {
+      "title": "Gateway Id",
+      "type": "string"
+    },
+    "claimed_at": {
+      "format": "date-time",
+      "title": "Claimed At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "request_id",
+    "request_commit_sha",
+    "gateway_id",
+    "claimed_at"
+  ],
+  "title": "Claim",
+  "type": "object"
+}

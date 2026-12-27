@@ -6,7 +6,11 @@ Bifrost is a proposed, explicitly authorized gateway for AI agents whose only pe
 
 ## Project status
 
-Design baseline only; no application code or deployment yet. Production use requires approval for the network boundary, data classifications, destinations and credentials.
+A local synthetic MVP is implemented on this branch. It includes a signed Git protocol, client CLI, Python gateway, policy, SQLite execution ledger and local stdio MCP proxy. The integration suite uses a real local Git remote and synthetic MCP server. Production use requires approval for the network boundary, data classifications, destinations and credentials. See [Quickstart](docs/QUICKSTART.md) for setup and known limits.
+
+## Run the local demo
+
+See [Quickstart](docs/QUICKSTART.md) for installation, key generation, sample call, Claude configuration and recovery.
 
 ## Documentation
 

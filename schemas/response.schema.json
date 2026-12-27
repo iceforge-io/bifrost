@@ -1,0 +1,71 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "protocol_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Protocol Version",
+      "type": "string"
+    },
+    "request_id": {
+      "pattern": "REQ-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\\Z",
+      "title": "Request Id",
+      "type": "string"
+    },
+    "request_commit_sha": {
+      "pattern": "(?:[0-9a-f]{40}|[0-9a-f]{64})\\Z",
+      "title": "Request Commit Sha",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "SUCCESS",
+        "FAILED",
+        "REJECTED",
+        "EXPIRED",
+        "UNCERTAIN"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "completed_at": {
+      "format": "date-time",
+      "title": "Completed At",
+      "type": "string"
+    },
+    "result": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Result"
+    },
+    "error": {
+      "anyOf": [
+        {
+          "maxLength": 256,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Error"
+    }
+  },
+  "required": [
+    "request_id",
+    "request_commit_sha",
+    "status",
+    "completed_at"
+  ],
+  "title": "Response",
+  "type": "object"
+}
